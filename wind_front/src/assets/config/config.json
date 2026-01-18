@@ -1,0 +1,9 @@
+{
+  "production": false,
+  "clientId": "fef4a17a-f6fe-42c5-9a74-d055aa873b41",
+  "secretId": "95f26345-e799-4b44-8829-d7d94e81d94f",
+  "accessTokenUrl": "https://slazonetapimdev01.azb.azurestack.ssg:8080/accessToken/v2",
+  "refreshTokenUrl": "https://slazonetapimdev01.azb.azurestack.ssg:8080/refreshToken",
+  "backendBaseUrl": "http://localhost:8080",
+  "mock": false
+}

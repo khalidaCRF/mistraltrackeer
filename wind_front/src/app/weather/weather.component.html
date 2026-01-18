@@ -1,0 +1,137 @@
+<div class="weather-dashboard">
+
+  <mat-card class="alert-card"
+            [ngClass]="current?.isFogOk ? 'safe' : 'danger'">
+
+    <mat-card-header>
+      <mat-card-title>
+        🌫 Safe-Sea – Fog Early Warning System
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <p class="subtitle">
+        Station météorologique côtière – Données temps réel
+      </p>
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="label">Température</span>
+          <span class="value">{{ current?.temperature }} °C</span>
+        </div>
+
+        <div class="metric">
+          <span class="label">Humidité</span>
+          <span class="value">{{ current?.humidity }} %</span>
+        </div>
+
+        <div class="metric">
+          <span class="label">Vent</span>
+          <span class="value">{{ current?.windSpeed }} km/h</span>
+        </div>
+      </div>
+
+      <div class="compass-wrapper" *ngIf="current">
+
+        <div class="compass">
+          <div class="arrow"
+               [ngStyle]="{ transform: getCompassRotation(current.windDirection) }">
+          </div>
+
+          <div class="compass-center"></div>
+
+          <div class="direction north">N</div>
+          <div class="direction east">E</div>
+          <div class="direction south">S</div>
+          <div class="direction west">W</div>
+        </div>
+
+        <p class="direction-text">
+          Direction :
+          <strong>
+            {{ current.windDirection }}°
+            ({{ getCardinalDirection(current.windDirection) }})
+          </strong>
+        </p>
+
+      </div>
+
+      <div class="alert-status">
+        <h2 *ngIf="!current?.isFogOk" class="danger-text">
+          ⚠ RISQUE ÉLEVÉ DE BROUILLARD
+        </h2>
+
+        <h2 *ngIf="current?.isFogOk" class="safe-text">
+          ✅ VISIBILITÉ NORMALE
+        </h2>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+  <section class="history-section">
+    <h2>Historique des mesures</h2>
+
+    <p-carousel
+      [value]="history"
+      [numVisible]="3"
+      [numScroll]="1"
+      [responsiveOptions]="responsiveOptions">
+
+      <ng-template pTemplate="item" let-data>
+        <div class="history-card">
+
+          <h3>{{ data.timestamp | date:'HH:mm:ss' }}</h3>
+          <p class="date">{{ data.timestamp | date:'yyyy-MM-dd' }}</p>
+
+          <p>🌡 {{ data.temperature }} °C</p>
+          <p>💧 {{ data.humidity }} %</p>
+          <p>💨 {{ data.windSpeed }} km/h</p>
+
+          <!-- BOUSSOLE HISTORIQUE -->
+          <div class="compass small">
+            <div class="arrow"
+                 [ngStyle]="{ transform: getCompassRotation(data.windDirection) }">
+            </div>
+            <div class="compass-center"></div>
+
+            <div class="direction north">N</div>
+            <div class="direction east">E</div>
+            <div class="direction south">S</div>
+            <div class="direction west">W</div>
+          </div>
+
+
+          <p class="direction-text">
+            {{ data.windDirection }}°
+            ({{ getCardinalDirection(data.windDirection) }})
+          </p>
+
+        </div>
+      </ng-template>
+
+    </p-carousel>
+  </section>
+
+  <section class="charts-section">
+    <h2>Évolution du vent</h2>
+
+    <div class="charts-container">
+      <mat-card class="chart-card">
+        <p-chart type="line"
+                 [data]="speedData"
+                 [options]="chartOptions">
+        </p-chart>
+      </mat-card>
+
+      <mat-card class="chart-card">
+        <p-chart type="line"
+                 [data]="directionData"
+                 [options]="chartOptions">
+        </p-chart>
+      </mat-card>
+    </div>
+  </section>
+
+
+</div>
